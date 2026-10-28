@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0B0B0F;
+    --bg-secondary: #141419;
+    --surface-elevated: #1B1B22;
+    --surface-muted: #22222A;
+    --accent-red: #FF4655;
+    --accent-red-hover: #ff2b3d;
+    --text-primary: #F5F5F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --border-subtle: #303038;
+    --border-accent: rgba(255, 70, 85, 0.4);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #0B0B0F;
+    color: #F5F5F5;
+    selection-background-color: #FF4655;
+    selection-color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #FF4655;
+    color: #FFFFFF;
+  }
+
+  /* Focus ring for keyboard accessibility */
+  :focus-visible {
+    outline: 2px solid #FF4655;
+    outline-offset: 3px;
+  }
+}
+
+/* Typography Utility Classes */
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-tactical {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Tactical Angular Clipped Shapes */
+.clip-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.clip-chamfer-br {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
+.clip-chamfer-tl {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.clip-btn {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.clip-badge {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% 100%,
+    6px 100%,
+    0 calc(100% - 6px)
+  );
+}
+
+/* Tactical Background Grid Pattern */
+.bg-tactical-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-tactical-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 70, 85, 0.15) 1px, transparent 1px);
+}
+
+/* Glowing red accents */
+.glow-accent {
+  box-shadow: 0 0 20px -3px rgba(255, 70, 85, 0.35);
+}
+
+.glow-accent-sm {
+  box-shadow: 0 0 10px -2px rgba(255, 70, 85, 0.25);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 12px rgba(255, 70, 85, 0.5);
+}
+
+/* Tactical scanline subtle overlay */
+.tactical-scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

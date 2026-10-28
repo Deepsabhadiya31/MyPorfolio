@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141419" />
+      <stop offset="100%" stop-color="#0B0B0F" />
+    </linearGradient>
+    <linearGradient id="redGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF4655" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#FF4655" stop-opacity="0.1" />
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="400" height="500" fill="url(#bgGrad)" />
+  <rect width="400" height="500" fill="url(#grid)" />
+
+  <!-- Diagonal Accent Lines -->
+  <line x1="0" y1="80" x2="400" y2="280" stroke="#FF4655" stroke-opacity="0.15" stroke-width="2" />
+  <line x1="0" y1="200" x2="400" y2="400" stroke="#FF4655" stroke-opacity="0.08" stroke-width="1" />
+
+  <!-- Tactical Target Rings -->
+  <circle cx="200" cy="220" r="140" fill="none" stroke="#303038" stroke-width="1" stroke-dasharray="6,4" />
+  <circle cx="200" cy="220" r="110" fill="none" stroke="#FF4655" stroke-opacity="0.2" stroke-width="1" />
+
+  <!-- Agent Silhouette Vector -->
+  <g fill="#22222A" stroke="#303038" stroke-width="1.5">
+    <!-- Head -->
+    <path d="M 200 125 C 175 125 155 145 155 175 C 155 205 175 225 200 225 C 225 225 245 205 245 175 C 245 145 225 125 200 125 Z" fill="#282832" />
+    <!-- Visor / Eye Notch -->
+    <path d="M 175 170 L 225 170 L 220 180 L 180 180 Z" fill="#FF4655" stroke="#FF4655" />
+    <!-- Shoulders / Torso -->
+    <path d="M 120 330 C 120 260 155 245 200 245 C 245 245 280 260 280 330 L 280 430 L 120 430 Z" fill="#1B1B22" />
+    <!-- Tactical Vest Armor lines -->
+    <path d="M 155 265 L 200 310 L 245 265" fill="none" stroke="#FF4655" stroke-width="2" stroke-opacity="0.7" />
+    <line x1="200" y1="310" x2="200" y2="390" stroke="#FF4655" stroke-width="2" stroke-opacity="0.7" />
+    <!-- Collar elements -->
+    <polygon points="170,245 185,270 200,245" fill="#303038" />
+    <polygon points="230,245 215,270 200,245" fill="#303038" />
+  </g>
+
+  <!-- Corner HUD Brackets -->
+  <path d="M 30 50 L 30 30 L 50 30" fill="none" stroke="#FF4655" stroke-width="3" />
+  <path d="M 370 50 L 370 30 L 350 30" fill="none" stroke="#FF4655" stroke-width="3" />
+  <path d="M 30 450 L 30 470 L 50 470" fill="none" stroke="#FF4655" stroke-width="3" />
+  <path d="M 370 450 L 370 470 L 350 470" fill="none" stroke="#FF4655" stroke-width="3" />
+
+  <!-- Coordinates & Tactical Text -->
+  <text x="35" y="45" font-family="monospace" font-size="9" fill="#FF4655" font-weight="bold" letter-spacing="2">SECTOR // DEV-01</text>
+  <text x="35" y="460" font-family="monospace" font-size="9" fill="#A1A1AA" letter-spacing="1">ID: AGENT PROFILE</text>
+  <text x="280" y="460" font-family="monospace" font-size="9" fill="#FF4655" font-weight="bold" letter-spacing="1">READY</text>
+
+  <!-- Center Crosshair -->
+  <line x1="190" y1="220" x2="210" y2="220" stroke="#FF4655" stroke-width="1.5" />
+  <line x1="200" y1="210" x2="200" y2="230" stroke="#FF4655" stroke-width="1.5" />
+</svg>
