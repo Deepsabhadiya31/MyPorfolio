@@ -1,6 +1,9 @@
 # VALORANT-Inspired Personal Developer Portfolio
+### S&AI Project Portfolio Guidelines Compliant Edition
 
-A modern, responsive, tactical developer portfolio inspired by the visual identity of VALORANT. Features dark tactical palettes (`#0B0B0F`), signature red accents (`#FF4655`), angular chamfered edges, smooth single-page scrolling, and micro-interactions powered by React, TypeScript, Tailwind CSS, and Motion.
+A modern, responsive, tactical developer portfolio inspired by the visual identity of VALORANT. Features dark tactical palettes (`#0B0B0F`), signature red accents (`#FF4655`), angular chamfered edges, smooth single-page scrolling, and micro-interactions powered by React 19, TypeScript, Tailwind CSS v4, and Motion.
+
+Audit and optimized against the official **S&AI Project Portfolio Guidelines** (10-Mark Rubric).
 
 ---
 
@@ -17,7 +20,7 @@ npm run dev
 ```
 Open [http://localhost:5173/](http://localhost:5173/) in your browser.
 
-### 3. Production Build & Preview
+### 3. Production Build & Verification
 ```bash
 npm run build
 npm run preview
@@ -25,18 +28,31 @@ npm run preview
 
 ---
 
-## 🛠️ Personalization & Customization
+## 🏆 S&AI Portfolio Evaluation Structure (10 Marks)
 
-All personal details, skills, and experience are centralized in typed configuration files—no need to touch UI components!
+| Section | Rubric Marks | Component | Data Source | Key Content Included |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. About Me** | **1.0 Mark** | `AboutSection.tsx` | `src/data/portfolio.ts` | 4-sentence bio covering degree program, institution, academic standing, technical focus, and professional objectives. |
+| **2. Skills** | **1.5 Marks** | `SkillsSection.tsx` | `src/data/skills.ts` | Categorized stack (Languages, Frameworks, Tools, Other). **100% evidence-backed** with direct links to S&AI PRs or project code. |
+| **3. S&AI Contributions** | **3.0 Marks** | `SaiContributionsSection.tsx` | `src/data/saiContributions.ts` | Highest content priority. Features `S-AI-Projects/AlgoScope`, all 10 tasks (R62-T041 to R62-T050), Task IDs, PR titles, direct URLs, descriptions of modifications, and technical rationales. |
+| **4. Projects** | **2.5 Marks** | `ProjectsSection.tsx` | `src/data/projects.ts` | 3 comprehensive technical projects: AlgoScope, DepVault, and Tactical Portfolio. Includes problem statement, solution, architecture, tech stack, individual contribution, repo link, and docs link. |
+| **5. Education & Achievements** | **1.0 Mark** | `EducationSection.tsx` | `src/data/education.ts` | Degree, institution, timeline, expected graduation date, plus 4 verified achievements with dates and external verification links. |
+| **6. Contact** | **1.0 Mark** | `ContactSection.tsx` | `src/data/portfolio.ts` | Direct email, verified GitHub handle (`Deepsabhadiya31` matching official S&AI submissions), and LinkedIn. |
+
+---
+
+## 🛠️ Personalization & Centralized Data Architecture
+
+All personal details, skills, projects, and contributions are strictly separated from UI components:
 
 | Item | Location | Description |
 | :--- | :--- | :--- |
-| **Profile & Bio** | `src/data/portfolio.ts` | Name, callsign, role, headline, bio, location, coordinates, and availability status |
-| **Social Links & Email** | `src/data/portfolio.ts` | GitHub, LinkedIn, email, and résumé URL |
-| **Profile Photograph** | `public/images/profile.webp` | Drop your real photo here (PNG/WebP/JPG). Automatically falls back to the tactical SVG avatar if missing. |
-| **Technical Skills** | `src/data/skills.ts` | Categorized tech stack (Frontend, Backend, Languages, Tools) |
-| **Experience & Projects**| `src/data/experience.ts` | Professional history, academic projects, hackathons, and contributions |
-| **Résumé PDF** | `public/resume.pdf` | Optional downloadable résumé file |
+| **Profile, Bio & Socials** | `src/data/portfolio.ts` | Name, callsign, role, academic bio, location, coordinates, email, GitHub (`Deepsabhadiya31`), and LinkedIn |
+| **Technical Skills** | `src/data/skills.ts` | Categorized tech stack with mandatory external evidence links |
+| **S&AI Contributions** | `src/data/saiContributions.ts` | Repository metadata and all 10 S&AI pull requests with Task IDs, descriptions, and technical rationales |
+| **Projects** | `src/data/projects.ts` | Detailed technical projects with problem statements, solutions, architectures, and links |
+| **Education & Achievements** | `src/data/education.ts` | Academic degree progress, institution details, and verified accomplishments with verification URLs |
+| **Profile Photograph** | `public/images/profile.webp` | Real photograph (PNG/WebP/JPG). Automatically falls back to tactical SVG avatar if missing |
 
 ---
 
@@ -48,6 +64,7 @@ Portfolio/
 │   ├── images/
 │   │   ├── profile-placeholder.svg
 │   │   └── profile.webp (drop photo here)
+│   ├── icons.svg
 │   └── favicon.svg
 ├── src/
 │   ├── components/
@@ -64,11 +81,16 @@ Portfolio/
 │   │   ├── HeroSection.tsx
 │   │   ├── AboutSection.tsx
 │   │   ├── SkillsSection.tsx
-│   │   ├── ExperienceSection.tsx
+│   │   ├── SaiContributionsSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── EducationSection.tsx
 │   │   └── ContactSection.tsx
 │   ├── data/
 │   │   ├── portfolio.ts
 │   │   ├── skills.ts
+│   │   ├── saiContributions.ts
+│   │   ├── projects.ts
+│   │   ├── education.ts
 │   │   └── experience.ts
 │   ├── hooks/
 │   │   └── useActiveSection.ts

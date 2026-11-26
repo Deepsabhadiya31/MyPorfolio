@@ -209,19 +209,19 @@ export const HeroSection: React.FC = () => {
               <Button
                 variant="primary"
                 size="lg"
-                href="#experience"
+                href="#contributions"
                 icon={<ChevronRight className="w-4 h-4 text-white" />}
               >
-                EXPLORE MY EXPERIENCE
+                EXPLORE S&AI COMMITS
               </Button>
 
               <Button
                 variant="secondary"
                 size="lg"
-                href="#contact"
-                icon={<Mail className="w-4 h-4 text-[#FF4655]" />}
+                href="#projects"
+                icon={<Terminal className="w-4 h-4 text-[#FF4655]" />}
               >
-                CONTACT ME
+                VIEW PROJECTS
               </Button>
             </div>
 

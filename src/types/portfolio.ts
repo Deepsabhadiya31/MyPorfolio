@@ -4,10 +4,21 @@ export interface AvailabilityStatus {
 }
 
 export interface SocialLinks {
-  email?: string;
-  github?: string;
-  linkedin?: string;
+  email: string;
+  github: string;
+  githubHandle: string;
+  linkedin: string;
   resumeUrl?: string;
+}
+
+export interface AboutDetails {
+  degree: string;
+  institution: string;
+  academicYear: string;
+  graduationYear: string;
+  focusAreas: string[];
+  careerObjectives: string;
+  bioParagraph: string;
 }
 
 export interface PortfolioProfile {
@@ -16,6 +27,7 @@ export interface PortfolioProfile {
   role: string;
   headline: string;
   bio: string;
+  aboutDetails: AboutDetails;
   avatarUrl: string;
   location?: string;
   coordinates?: string;
@@ -25,8 +37,10 @@ export interface PortfolioProfile {
 
 export interface SkillItem {
   name: string;
-  category: 'frontend' | 'backend' | 'languages' | 'tools';
-  tag?: string;
+  category: 'languages' | 'frameworks' | 'tools' | 'other';
+  evidenceUrl: string;
+  evidenceLabel: string;
+  description?: string;
 }
 
 export interface SkillCategory {
@@ -34,6 +48,60 @@ export interface SkillCategory {
   title: string;
   subtitle: string;
   skills: SkillItem[];
+}
+
+export interface SAIContribution {
+  taskId: string;
+  taskIndex: string;
+  title: string;
+  prNumber: number;
+  prUrl: string;
+  repository: string;
+  state: 'open' | 'closed' | 'merged';
+  modifications: string[];
+  technicalRationale: string;
+  verificationChecks: {
+    testCommand?: string;
+    testResult: string;
+    buildResult: string;
+    lintResult: string;
+  };
+  highlight?: boolean;
+}
+
+export interface ProjectItem {
+  id: string;
+  name: string;
+  tagline: string;
+  problemStatement: string;
+  solution: string;
+  architecture: string;
+  technologies: string[];
+  individualContribution: string;
+  githubUrl: string;
+  docsUrl: string;
+  liveUrl?: string;
+  featured?: boolean;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  expectedGraduation: string;
+  location: string;
+  highlights: string[];
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  organization: string;
+  date: string;
+  verificationUrl: string;
+  verificationLabel: string;
+  description: string;
+  category: 'open-source' | 'competition' | 'certification' | 'academic';
 }
 
 export interface ExperienceItem {

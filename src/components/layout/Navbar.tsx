@@ -9,10 +9,12 @@ interface NavbarProps {
 
 const navItems = [
   { id: 'home', label: '01 // PROFILE' },
-  { id: 'about', label: '02 // INTEL' },
-  { id: 'skills', label: '03 // LOADOUT' },
-  { id: 'experience', label: '04 // MISSIONS' },
-  { id: 'contact', label: '05 // COMMS' },
+  { id: 'about', label: '02 // ABOUT' },
+  { id: 'skills', label: '03 // SKILLS' },
+  { id: 'contributions', label: '04 // S&AI' },
+  { id: 'projects', label: '05 // PROJECTS' },
+  { id: 'education', label: '06 // CREDENTIALS' },
+  { id: 'contact', label: '07 // COMMS' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
