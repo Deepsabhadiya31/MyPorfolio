@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
-  ArrowDown, 
   ChevronRight, 
   Mail, 
   FileText, 
@@ -266,32 +265,6 @@ export const HeroSection: React.FC = () => {
           </motion.div>
 
         </div>
-
-        {/* Scroll Indicator Prompt */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          className="mt-14 sm:mt-16 flex flex-col items-center justify-center text-center font-mono-tactical text-xs text-[#A1A1AA]"
-        >
-          <a
-            href="#about"
-            className="group flex flex-col items-center gap-2 text-[#A1A1AA] hover:text-[#FF4655] transition-colors focus-visible:outline-2 focus-visible:outline-[#FF4655]"
-            aria-label="Scroll to Player Intelligence Section"
-          >
-            <span className="tracking-widest uppercase text-[10px] text-[#71717A] group-hover:text-[#FF4655]">
-              SCROLL // INITIALIZE RECON
-            </span>
-            <div className="w-6 h-9 border border-[#303038] group-hover:border-[#FF4655] clip-badge flex items-start justify-center p-1.5 transition-colors">
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-1 h-2 bg-[#FF4655] rounded-full"
-              />
-            </div>
-            <ArrowDown className="w-3.5 h-3.5 text-[#FF4655] animate-bounce" />
-          </a>
-        </motion.div>
 
       </div>
     </section>
