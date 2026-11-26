@@ -212,7 +212,7 @@ export const HeroSection: React.FC = () => {
                 href="#contributions"
                 icon={<ChevronRight className="w-4 h-4 text-white" />}
               >
-                EXPLORE S&AI COMMITS
+                OPEN-SOURCE COMMITS
               </Button>
 
               <Button
@@ -221,7 +221,7 @@ export const HeroSection: React.FC = () => {
                 href="#projects"
                 icon={<Terminal className="w-4 h-4 text-[#FF4655]" />}
               >
-                VIEW PROJECTS
+                MISSION ARCHIVE
               </Button>
             </div>
 

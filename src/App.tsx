@@ -4,7 +4,7 @@ import { Footer } from './components/layout/Footer';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { SkillsSection } from './sections/SkillsSection';
-import { SaiContributionsSection } from './sections/SaiContributionsSection';
+import { ContributionsSection } from './sections/ContributionsSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { EducationSection } from './sections/EducationSection';
 import { ContactSection } from './sections/ContactSection';
@@ -39,8 +39,8 @@ export const App: React.FC = () => {
         {/* 03. Skills with Direct Project & PR Links (1.5 Marks) */}
         <SkillsSection />
 
-        {/* 04. S&AI Open-Source Contributions (3 Marks - Highest Priority) */}
-        <SaiContributionsSection />
+        {/* 04. Open-Source Contribution Log (AlgoScope & MiniGit) */}
+        <ContributionsSection />
 
         {/* 05. Technical Projects (2.5 Marks) */}
         <ProjectsSection />

@@ -1,155 +1,121 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { projectsData } from '../data/projects';
-import { FileText, ArrowUpRight, Layers, CheckCircle2, AlertCircle, Wrench } from 'lucide-react';
-import { GithubIcon } from '../components/ui/Icons';
+import type { ProjectItem } from '../types/portfolio';
+import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
+import { ProjectCard } from '../components/projects/ProjectCard';
+import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
+import { Shield, Sparkles, Filter } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [filter, setFilter] = useState<'all' | 'ai' | 'fullstack'>('all');
+
+  const featuredProject = projectsData.find((p) => p.isFeatured) || projectsData[0];
+  const personalProjects = projectsData.filter((p) => !p.isFeatured);
+
+  const filteredPersonalProjects = personalProjects.filter((p) => {
+    if (filter === 'all') return true;
+    if (filter === 'ai') return p.category === 'AI / LLM EXPLORATION';
+    if (filter === 'fullstack') return p.category === 'FULL-STACK PLATFORM';
+    return true;
+  });
+
   return (
     <section
       id="projects"
-      aria-label="Projects Section: Genuine Technical Deployments"
-      className="relative py-24 bg-[#0B0B0F] border-t border-[#303038]/60"
+      aria-label="Mission Archive: Projects Section"
+      className="relative py-24 bg-[#0B0B0F] border-t border-[#303038]/60 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Background Decorative Ambience */}
+      <div 
+        aria-hidden="true" 
+        className="pointer-events-none absolute top-1/3 -left-40 w-96 h-96 bg-[#FF4655]/5 rounded-full blur-[100px]"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <SectionHeading
-          indicator="05 // DEPLOYMENTS"
-          title="TECHNICAL PROJECTS"
-          subtitle="Engineered systems, security frameworks, and architectural implementations with verified problem statements, solutions, and repositories."
+          indicator="05 // MISSION ARCHIVE"
+          title="MISSION ARCHIVE // MY PROJECTS"
+          subtitle="Tactical engineering deployments, interactive AI laboratories, and full-stack software systems."
         />
 
-        <div className="space-y-10">
-          {projectsData.map((project, index) => (
-            <article
-              key={project.id}
-              className="p-6 md:p-10 bg-[#141419] border border-[#303038] hover:border-[#FF4655]/70 clip-chamfer transition-all shadow-[0_0_20px_rgba(0,0,0,0.25)] group"
-            >
-              {/* Project Header Bar */}
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#303038]/70">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono-tactical text-[#FF4655] font-bold">
-                      PROJECT // 00{index + 1}
-                    </span>
-                    {project.featured && (
-                      <span className="px-2 py-0.5 bg-[#FF4655]/15 border border-[#FF4655]/40 text-[#FF4655] font-mono-tactical text-[10px] clip-badge">
-                        FEATURED
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wider text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="text-sm font-mono-tactical text-[#A1A1AA]">
-                    {project.tagline}
-                  </p>
-                </div>
+        {/* 1. FEATURED MISSION CATEGORY */}
+        <div className="mb-14">
+          <div className="flex items-center gap-2 mb-4 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+            <Shield className="w-4 h-4" />
+            <span>01 // FEATURED MISSION</span>
+          </div>
 
-                {/* Direct Action Links: Repo & Documentation */}
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B1B22] hover:bg-[#FF4655] text-[#F5F5F5] hover:text-white border border-[#303038] hover:border-[#FF4655] font-display font-bold text-xs tracking-wider uppercase clip-btn transition-all shadow-sm"
-                    aria-label={`Open GitHub repository for ${project.name}`}
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GITHUB REPOSITORY</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-
-                  {project.docsUrl && (
-                    <a
-                      href={project.docsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0B0B0F] hover:bg-[#1B1B22] text-[#A1A1AA] hover:text-[#FF4655] border border-[#303038] hover:border-[#FF4655] font-display font-bold text-xs tracking-wider uppercase clip-btn transition-all"
-                      aria-label={`View documentation for ${project.name}`}
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>DOCUMENTATION</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* 2-Column Detail Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                {/* Left 7 Columns: Problem Statement & Implemented Solution */}
-                <div className="lg:col-span-7 space-y-6">
-                  {/* Problem Statement */}
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] font-bold uppercase tracking-wider">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      <span>PROBLEM STATEMENT</span>
-                    </div>
-                    <p className="text-sm md:text-base text-[#D4D4D8] leading-relaxed font-light">
-                      {project.problemStatement}
-                    </p>
-                  </div>
-
-                  {/* Implemented Solution */}
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#10B981] font-bold uppercase tracking-wider">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>IMPLEMENTED SOLUTION</span>
-                    </div>
-                    <p className="text-sm md:text-base text-[#D4D4D8] leading-relaxed font-light">
-                      {project.solution}
-                    </p>
-                  </div>
-
-                  {/* Technical Architecture */}
-                  <div className="p-4 bg-[#1B1B22] border border-[#303038] clip-badge space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#F5F5F5] font-bold uppercase tracking-wider">
-                      <Layers className="w-3.5 h-3.5 text-[#FF4655]" />
-                      <span>TECHNICAL ARCHITECTURE OVERVIEW</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light">
-                      {project.architecture}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right 5 Columns: Individual Contribution & Technologies Used */}
-                <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
-                  {/* Individual Contribution */}
-                  <div className="p-5 bg-[#1B1B22] border-l-2 border-l-[#FF4655] border-y border-r border-[#303038] clip-badge space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] font-bold uppercase tracking-wider">
-                      <Wrench className="w-3.5 h-3.5" />
-                      <span>MY INDIVIDUAL CONTRIBUTION</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
-                      {project.individualContribution}
-                    </p>
-                  </div>
-
-                  {/* Technologies Used */}
-                  <div className="space-y-2.5">
-                    <span className="text-xs font-mono-tactical text-[#A1A1AA] uppercase tracking-wider block">
-                      TECHNOLOGIES & TOOLS:
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 bg-[#1B1B22] border border-[#303038] text-[11px] font-mono-tactical text-[#A1A1AA] hover:text-[#F5F5F5] hover:border-[#FF4655]/50 clip-badge transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </article>
-          ))}
+          <FeaturedMissionCard
+            project={featuredProject}
+            onSelect={(proj) => setSelectedProject(proj)}
+          />
         </div>
+
+        {/* 2. PERSONAL PROJECTS CATEGORY */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#303038]/60">
+            <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+              <Sparkles className="w-4 h-4" />
+              <span>02 // PERSONAL MISSIONS & AI LABS</span>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="flex items-center gap-2 text-xs font-mono-tactical">
+              <Filter className="w-3.5 h-3.5 text-[#71717A] hidden sm:block" />
+              <button
+                onClick={() => setFilter('all')}
+                className={`px-3 py-1 clip-badge transition-colors ${
+                  filter === 'all'
+                    ? 'bg-[#FF4655] text-white font-bold'
+                    : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'
+                }`}
+              >
+                ALL ({personalProjects.length})
+              </button>
+              <button
+                onClick={() => setFilter('ai')}
+                className={`px-3 py-1 clip-badge transition-colors ${
+                  filter === 'ai'
+                    ? 'bg-[#FF4655] text-white font-bold'
+                    : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'
+                }`}
+              >
+                AI / LLM ({personalProjects.filter((p) => p.category === 'AI / LLM EXPLORATION').length})
+              </button>
+              <button
+                onClick={() => setFilter('fullstack')}
+                className={`px-3 py-1 clip-badge transition-colors ${
+                  filter === 'fullstack'
+                    ? 'bg-[#FF4655] text-white font-bold'
+                    : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'
+                }`}
+              >
+                FULL-STACK ({personalProjects.filter((p) => p.category === 'FULL-STACK PLATFORM').length})
+              </button>
+            </div>
+          </div>
+
+          {/* Personal Missions Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {filteredPersonalProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onSelect={(proj) => setSelectedProject(proj)}
+              />
+            ))}
+          </div>
+        </div>
+
       </div>
+
+      {/* Interactive Project Detail Modal */}
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

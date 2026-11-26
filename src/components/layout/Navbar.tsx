@@ -11,8 +11,8 @@ const navItems = [
   { id: 'home', label: '01 // PROFILE' },
   { id: 'about', label: '02 // ABOUT' },
   { id: 'skills', label: '03 // SKILLS' },
-  { id: 'contributions', label: '04 // S&AI' },
-  { id: 'projects', label: '05 // PROJECTS' },
+  { id: 'contributions', label: '04 // OPEN-SOURCE' },
+  { id: 'projects', label: '05 // MISSIONS' },
   { id: 'education', label: '06 // CREDENTIALS' },
   { id: 'contact', label: '07 // COMMS' },
 ];

@@ -71,17 +71,42 @@ export interface SAIContribution {
 
 export interface ProjectItem {
   id: string;
+  number: string;
   name: string;
   tagline: string;
-  problemStatement: string;
+  category: 'FEATURED MISSION' | 'AI / LLM EXPLORATION' | 'FULL-STACK PLATFORM' | 'SECURITY INTELLIGENCE';
+  isFeatured: boolean;
+  shortDescription: string;
+  problem: string;
   solution: string;
   architecture: string;
+  features: string[];
   technologies: string[];
   individualContribution: string;
   githubUrl: string;
-  docsUrl: string;
-  liveUrl?: string;
-  featured?: boolean;
+  docsUrl?: string;
+  demoUrl?: string;
+}
+
+export interface OpenSourceProject {
+  id: string;
+  name: string;
+  tagline: string;
+  isBiggestContribution?: boolean;
+  repositoryUrl: string;
+  demoUrl?: string;
+  overview: string;
+  myContributionSummary: string;
+  technologies: string[];
+  prs?: {
+    prNumber?: number;
+    taskId?: string;
+    title: string;
+    url: string;
+    status: 'Merged' | 'Open' | 'Verified';
+    technicalChanges: string;
+  }[];
+  keyHighlights: string[];
 }
 
 export interface EducationItem {
