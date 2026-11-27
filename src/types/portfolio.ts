@@ -88,6 +88,8 @@ export interface GroupedTechStack {
   deployment?: string[];
   pdfEngine?: string[];
   persistence?: string[];
+  automation?: string[];
+  messaging?: string[];
 }
 
 export interface ProjectItem {
@@ -95,7 +97,7 @@ export interface ProjectItem {
   number: string;
   name: string;
   tagline: string;
-  category: 'FEATURED MISSION' | 'AI / LLM EXPLORATION' | 'FULL-STACK PLATFORM' | 'SECURITY INTELLIGENCE' | 'CIVIC TECH';
+  category: 'FEATURED MISSION' | 'AI / LLM EXPLORATION' | 'FULL-STACK PLATFORM' | 'SECURITY INTELLIGENCE' | 'CIVIC TECH' | 'N8N AUTOMATION';
   isFeatured: boolean;
   shortDescription: string;
   problem: string;

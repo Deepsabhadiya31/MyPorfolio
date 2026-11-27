@@ -319,4 +319,67 @@ export const projectsData: ProjectItem[] = [
       "Designed and developed the accessible citizen-facing frontend architecture, the 3-step registration wizard with NCO jargon abstraction, client-side PDF e-card generation routines, welfare scheme explorer, and mock CSC directory.",
     demoUrl: "https://shram-setu-main.vercel.app/",
   },
+
+  // ── N8N AUTOMATION PROJECTS ──────────────────────────────────────────────
+  {
+    id: "n8n-restaurant-booking",
+    number: "007",
+    name: "Restaurant Food Booking Automation",
+    tagline: "Automated Telegram-to-Google-Sheets Food Ordering Pipeline",
+    category: "N8N AUTOMATION",
+    isFeatured: false,
+    shortDescription:
+      "An automated restaurant ordering workflow that uses a Telegram bot to collect customer food orders and routes them through n8n to organize and persist the data in Google Sheets — all without writing a single line of server code.",
+    problem:
+      "Small restaurants manually track phone or chat orders in spreadsheets, leading to missed orders, duplicate entries, and no real-time visibility into what customers are ordering.",
+    solution:
+      "Built an n8n workflow that listens for Telegram bot messages, parses order details, and automatically appends structured rows to a Google Sheets document — giving instant, organized order tracking with zero manual data entry.",
+    architecture:
+      "Event-driven n8n workflow: Telegram Trigger node → Message Parser → Google Sheets Append node. No backend server required; the entire pipeline runs inside n8n's cloud-hosted or self-hosted runtime.",
+    features: [
+      "Telegram bot receives customer orders in natural language",
+      "n8n workflow parses and structures order data automatically",
+      "Orders appended to Google Sheets in real time",
+      "No manual data entry or backend server required",
+      "Easily extendable with confirmation reply to customers",
+    ],
+    technologies: ["n8n", "Telegram Bot API", "Google Sheets API", "Webhook Triggers"],
+    groupedTechStack: {
+      automation: ["n8n Workflow Engine", "Webhook Trigger"],
+      messaging: ["Telegram Bot API"],
+      persistence: ["Google Sheets API"],
+    },
+    individualContribution:
+      "Designed and built the complete n8n workflow: configured the Telegram bot trigger, implemented message parsing logic, and set up the Google Sheets integration to log orders with timestamps and customer details.",
+  },
+  {
+    id: "n8n-telegram-chatbot",
+    number: "008",
+    name: "Telegram Customer Support Chatbot",
+    tagline: "Automated 24/7 Customer Assistant with Multi-Topic Routing",
+    category: "N8N AUTOMATION",
+    isFeatured: false,
+    shortDescription:
+      "A Telegram chatbot built entirely with n8n that responds to common customer questions, provides helpful information, and routes users through basic support interactions — all through automated decision logic with no code.",
+    problem:
+      "Businesses without dedicated support teams struggle to respond promptly to common customer queries, leading to poor response times and inconsistent answers.",
+    solution:
+      "Created an n8n-powered Telegram chatbot workflow that uses a Switch/Router node to identify customer intent from incoming messages and routes each query to the appropriate automated reply, delivering instant 24/7 support responses.",
+    architecture:
+      "Linear n8n workflow: Telegram Trigger → Intent Router (Switch node) → Conditional Reply nodes → Telegram Send Message. Entirely no-code, running inside n8n with no external server.",
+    features: [
+      "Telegram bot handles incoming customer messages automatically",
+      "Intent-based routing via n8n Switch node",
+      "Automated replies for multiple common query types",
+      "24/7 availability without human intervention",
+      "Modular design — new topics added by extending the router",
+    ],
+    technologies: ["n8n", "Telegram Bot API", "Webhook Triggers", "Switch & Router Nodes"],
+    groupedTechStack: {
+      automation: ["n8n Workflow Engine", "Switch / Router Nodes"],
+      messaging: ["Telegram Bot API", "Webhook Triggers"],
+    },
+    individualContribution:
+      "Designed the full n8n workflow: set up the Telegram bot listener, built the multi-branch Switch router for intent detection, and authored automated reply templates for each supported query category.",
+  },
 ];

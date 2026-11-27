@@ -7,7 +7,7 @@ import { ShramSetuDossier } from '../components/projects/ShramSetuDossier';
 import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
-import { Shield, Sparkles, Filter, FileText, HeartHandshake } from 'lucide-react';
+import { Shield, Sparkles, Filter, FileText, HeartHandshake, Zap } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -16,8 +16,13 @@ export const ProjectsSection: React.FC = () => {
   const keepConnectProject = projectsData.find((p) => p.id === 'keepconnect');
   const shramSetuProject = projectsData.find((p) => p.id === 'shram-setu');
   const depVaultProject = projectsData.find((p) => p.id === 'depvault');
+  const n8nProjects = projectsData.filter((p) => p.category === 'N8N AUTOMATION');
   const personalProjects = projectsData.filter(
-    (p) => p.id !== 'keepconnect' && p.id !== 'shram-setu' && p.id !== 'depvault'
+    (p) =>
+      p.id !== 'keepconnect' &&
+      p.id !== 'shram-setu' &&
+      p.id !== 'depvault' &&
+      p.category !== 'N8N AUTOMATION'
   );
 
   const filteredPersonalProjects = personalProjects.filter((p) => {
@@ -115,12 +120,37 @@ export const ProjectsSection: React.FC = () => {
 
         </div>
 
-        {/* 2. PERSONAL PROJECTS CATEGORY */}
+        {/* 2. N8N AUTOMATION PROJECTS */}
+        {n8nProjects.length > 0 && (
+          <div className="mb-16">
+            <div className="flex items-center justify-between gap-3 mb-6 pb-3 border-b border-[#303038]/60">
+              <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                <Zap className="w-4 h-4 text-[#FF4655]" />
+                <span>04 // N8N AUTOMATION WORKFLOWS</span>
+              </div>
+              <span className="text-[11px] font-mono-tactical text-[#A1A1AA] hidden sm:inline">
+                TELEGRAM · GOOGLE SHEETS · NO-CODE PIPELINES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {n8nProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onSelect={(proj) => setSelectedProject(proj)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 3. PERSONAL PROJECTS CATEGORY */}
         <div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#303038]/60">
             <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
               <Sparkles className="w-4 h-4" />
-              <span>04 // PERSONAL MISSIONS & AI LABS</span>
+              <span>05 // PERSONAL MISSIONS & AI LABS</span>
             </div>
 
             {/* Filter Pills */}
