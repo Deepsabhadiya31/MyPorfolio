@@ -3,162 +3,169 @@ import type { SkillCategory } from '../types/portfolio';
 export const skillsData: SkillCategory[] = [
   {
     id: "languages",
-    title: "Programming Languages",
+    title: "SECTOR // 01 — PROGRAMMING LANGUAGES",
     subtitle: "SECTOR // 01 · CORE LANGUAGES",
     skills: [
       {
-        name: "JavaScript (ES6+)",
-        category: "languages",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/63",
-        evidenceLabel: "S&AI PR #63 · Pure Algorithm Modules",
-        description: "Pure ES6+ modules, dynamic programming implementations, and async step generators in AlgoScope.",
-      },
-      {
-        name: "TypeScript",
-        category: "languages",
-        evidenceUrl: "https://github.com/Deepsabhadiya31/MyPorfolio/blob/main/src/types/portfolio.ts",
-        evidenceLabel: "Portfolio Codebase · Strict Typed Interfaces",
-        description: "Strict typed interfaces, comprehensive contract models, and generic utility types across portfolio architecture.",
-      },
-      {
         name: "Python",
         category: "languages",
-        evidenceUrl: "https://github.com/datascientistabhishek/minigit/pull/4",
-        evidenceLabel: "MiniGit PR #4 · CLI Execution Engine",
-        description: "Git command-line engine enhancements, status ANSI colorization, and index state inspections.",
+        description:
+          "Practical scripting, data handling, and automation logic for building tools, bots, and utility workflows.",
+        tag: "CORE LANGUAGE",
       },
       {
-        name: "HTML5 & Semantic Web",
+        name: "HTML5",
         category: "languages",
-        evidenceUrl: "https://github.com/kartikktripathi/NovaStudios/pull/49",
-        evidenceLabel: "NovaStudios PR #49 · Semantic UI Layout",
-        description: "Accessible heading structures, WAI-ARIA role semantics, and cross-browser box model normalization.",
+        description:
+          "Structuring semantic, accessible web pages with modern standards, clear content hierarchy, and clean layouts.",
+        tag: "WEB MARKUP",
       },
       {
-        name: "CSS3 & Modern Layouts",
+        name: "CSS3",
         category: "languages",
-        evidenceUrl: "https://github.com/Antidoteprashant/Project-_Archon/pull/122",
-        evidenceLabel: "Project Archon PR #122 · Responsive CSS",
-        description: "Flexbox/Grid architecture, z-index layering, floating card geometry, and smooth responsive transitions.",
+        description:
+          "Crafting modern layouts using Flexbox and Grid, custom tactical styling, media queries, and responsive interfaces.",
+        tag: "STYLING & LAYOUT",
       },
     ],
   },
   {
-    id: "frameworks",
-    title: "Frameworks & Libraries",
-    subtitle: "SECTOR // 02 · APPLICATION FRAMEWORKS",
+    id: "automation",
+    title: "SECTOR // 02 — AUTOMATION & WORKFLOW TECHNOLOGIES",
+    subtitle: "SECTOR // 02 · PIPELINES & BOTS",
     skills: [
       {
-        name: "React (v18 / v19)",
-        category: "frameworks",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/56",
-        evidenceLabel: "S&AI PR #56 · React Visualizer Architecture",
-        description: "Component lifecycle management, visualizer step hooks, and deterministic replay UI rendering.",
+        name: "n8n",
+        category: "automation",
+        description:
+          "Visual node-based workflow automation platform connecting webhooks, third-party services, and custom logic into robust execution pipelines.",
+        tag: "NODE WORKFLOWS",
       },
       {
-        name: "Node.js Runtimes",
-        category: "frameworks",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/52",
-        evidenceLabel: "S&AI PR #52 · Isolated Node VM Sandbox",
-        description: "Isolated script execution with node:vm, console capture, and automated verification suites.",
+        name: "Telegram Bot Automation",
+        category: "automation",
+        description:
+          "Configuring Telegram bots via BotFather and webhooks to interact with users, handle commands, and route conversational data.",
+        tag: "BOT ARCHITECTURE",
       },
       {
-        name: "Express.js",
-        category: "frameworks",
-        evidenceUrl: "https://github.com/VaikunthAnkola/DepVault/pull/4",
-        evidenceLabel: "DepVault PR #4 · Security Middleware",
-        description: "Defensive middleware pipelines, CORS whitelisting, IP-based rate limiting, and request sanitization.",
+        name: "Google Sheets Integration",
+        category: "automation",
+        description:
+          "Automating real-time data persistence, appending incoming customer entries, and synchronizing operational spreadsheets through API nodes.",
+        tag: "DATA PERSISTENCE",
       },
       {
-        name: "Tailwind CSS",
-        category: "frameworks",
-        evidenceUrl: "https://github.com/Deepsabhadiya31/MyPorfolio/blob/main/src/styles/index.css",
-        evidenceLabel: "Portfolio Codebase · Tactical CSS Design System",
-        description: "Custom clip-path utilities, theme tokens, WCAG AA contrast compliance, and tactical dark styling.",
+        name: "Workflow Automation",
+        category: "automation",
+        description:
+          "Orchestrating multi-step automated sequences to eliminate repetitive manual processes and bridge disparate web services.",
+        tag: "PROCESS LOGIC",
       },
       {
-        name: "Vite Bundler",
-        category: "frameworks",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/61",
-        evidenceLabel: "S&AI PR #61 · Vite Production Build",
-        description: "Fast module hot-reloading, tree-shaking optimizations, and production bundling pipelines.",
+        name: "API Integration",
+        category: "automation",
+        description:
+          "Connecting RESTful endpoints, configuring secure webhook triggers, parsing JSON payloads, and formatting data between APIs.",
+        tag: "REST & WEBHOOKS",
       },
     ],
   },
   {
     id: "tools",
-    title: "Development Tools",
-    subtitle: "SECTOR // 03 · TOOLCHAIN & INFRASTRUCTURE",
+    title: "SECTOR // 03 — DEVELOPMENT TOOLS",
+    subtitle: "SECTOR // 03 · ENVIRONMENT & PLATFORMS",
     skills: [
       {
-        name: "Git & GitHub Workflow",
+        name: "Git & GitHub",
         category: "tools",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pulls?q=is%3Apr+author%3ADeepsabhadiya31",
-        evidenceLabel: "S&AI Projects · 10 Verified Production PRs",
-        description: "Feature-branch workflows, upstream sync, interactive rebasing, descriptive PR templates, and code reviews.",
+        description:
+          "Tracking code revisions, managing commit history, and collaborating through repositories and cloud version control.",
+        tag: "VERSION CONTROL",
       },
       {
-        name: "Vitest Testing Framework",
+        name: "Visual Studio Code",
         category: "tools",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/60",
-        evidenceLabel: "S&AI PR #60 · Comprehensive Vitest Suites",
-        description: "Fast in-memory unit tests, boundary condition coverage, and automated regression test suites.",
+        description:
+          "Primary development editor configured with extensions for Python scripting, web authoring, and integrated terminal management.",
+        tag: "CODE EDITOR",
       },
       {
-        name: "ESLint & Code Quality",
+        name: "Antigravity",
         category: "tools",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/63",
-        evidenceLabel: "S&AI PR #63 · Zero-Error Static Analysis",
-        description: "Enforcing static code analysis rules, consistent styling, and preventing unhandled errors.",
+        description:
+          "Agentic AI development environment and IDE for rapid prototyping, workflow design, and assisted code analysis.",
+        tag: "AI IDE & PROTOTYPING",
       },
       {
-        name: "Node.js VM Sandboxing",
+        name: "Replit",
         category: "tools",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/52",
-        evidenceLabel: "S&AI PR #52 · node:vm Evaluation Engine",
-        description: "Executing untrusted code strings in isolated contexts, capturing standard I/O for behavioral verification.",
+        description:
+          "Cloud-based coding platform and hosting environment used for rapid development, testing, and live web deployments.",
+        tag: "CLOUD WORKSPACE",
       },
       {
-        name: "Bash & Linux Shell Scripting",
+        name: "n8n",
         category: "tools",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/63",
-        evidenceLabel: "S&AI PR #63 · Standalone Verification Scripts",
-        description: "Automated shell execution, exit code assertions, CI build checks, and environment diagnostics.",
+        description:
+          "Visual node-based workflow editor used to construct, test, and debug multi-step automations and trigger-action pipelines.",
+        tag: "WORKFLOW ENGINE",
+      },
+      {
+        name: "macOS Terminal",
+        category: "tools",
+        description:
+          "Command-line environment for running developer utilities, testing scripts, and managing local filesystem workflows.",
+        tag: "SHELL ENVIRONMENT",
       },
     ],
   },
   {
     id: "other",
-    title: "Other Technical Skills",
-    subtitle: "SECTOR // 04 · ALGORITHMS & SECURITY",
+    title: "SECTOR // 04 — OTHER TECHNICAL SKILLS",
+    subtitle: "SECTOR // 04 · FOUNDATIONAL PRACTICES",
     skills: [
       {
-        name: "Dynamic Programming & Graph Theory",
+        name: "CLI & Shell Basics",
         category: "other",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/63",
-        evidenceLabel: "S&AI PR #63 · 2D DP LCS & Kahn's Topological Sort",
-        description: "Memoization tables, traceback reconstruction, in-degree queue processing, and cycle detection.",
+        description:
+          "Navigating directories, executing command-line utilities, running scripts, and automating basic terminal tasks.",
+        tag: "COMMAND LINE",
       },
       {
-        name: "Mutation-Resistant Testing",
+        name: "macOS zsh",
         category: "other",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/63",
-        evidenceLabel: "S&AI PR #63 · Decisive Comparison Mutation Check",
-        description: "Designing test assertions that intentionally fail when core relational operators are mutated.",
+        description:
+          "Managing local shell configurations, setting environment variables, and organizing shell aliases for development efficiency.",
+        tag: "SHELL CONFIG",
       },
       {
-        name: "Web Security (CSP, CORS, SSRF)",
+        name: "Git Version Control",
         category: "other",
-        evidenceUrl: "https://github.com/VaikunthAnkola/DepVault/pull/4",
-        evidenceLabel: "DepVault PR #4 · Web Defense Architecture",
-        description: "Content Security Policy (CSP), Cross-Origin Resource Sharing (CORS), rate limiting, and archive safety.",
+        description:
+          "Everyday source control fundamentals including staging changes, writing meaningful commit messages, and managing branches.",
+        tag: "SOURCE CONTROL",
       },
       {
-        name: "Algorithmic Complexity Benchmarking",
+        name: "Debugging & Problem Solving",
         category: "other",
-        evidenceUrl: "https://github.com/S-AI-Projects/AlgoScope/pull/61",
-        evidenceLabel: "S&AI PR #61 · O(N²) Matrix Rotation Complexity Suite",
-        description: "High-resolution performance timing across input scales (N=4 to N=1024) to validate complexity models.",
+        description:
+          "Analyzing execution errors, reading console traces and webhook logs, and systematically isolating issues in scripts.",
+        tag: "DIAGNOSTICS",
+      },
+      {
+        name: "Responsive Web Design",
+        category: "other",
+        description:
+          "Crafting responsive web layouts that render consistently across desktop monitors, tablets, and mobile smartphones.",
+        tag: "CROSS-DEVICE UI",
+      },
+      {
+        name: "Prompt Engineering",
+        category: "other",
+        description:
+          "Designing structured, context-rich prompts to guide AI models effectively during problem solving and code generation.",
+        tag: "AI PROMPTING",
       },
     ],
   },

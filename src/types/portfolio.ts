@@ -37,10 +37,11 @@ export interface PortfolioProfile {
 
 export interface SkillItem {
   name: string;
-  category: 'languages' | 'frameworks' | 'tools' | 'other';
-  evidenceUrl: string;
-  evidenceLabel: string;
+  category: 'languages' | 'automation' | 'tools' | 'other' | string;
+  evidenceUrl?: string;
+  evidenceLabel?: string;
   description?: string;
+  tag?: string;
 }
 
 export interface SkillCategory {

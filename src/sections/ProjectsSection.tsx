@@ -6,6 +6,7 @@ import { KeepConnectDossier } from '../components/projects/KeepConnectDossier';
 import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
+import { AutomationLabSection } from '../components/automation/AutomationLabSection';
 import { Shield, Sparkles, Filter, FileText } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
@@ -96,7 +97,7 @@ export const ProjectsSection: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#303038]/60">
             <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
               <Sparkles className="w-4 h-4" />
-              <span>03 // PERSONAL MISSIONS & AI LABS</span>
+              <span>02 // PERSONAL MISSIONS & AI LABS</span>
             </div>
 
             {/* Filter Pills */}
@@ -146,6 +147,9 @@ export const ProjectsSection: React.FC = () => {
             ))}
           </div>
         </div>
+
+        {/* 3. AUTOMATION LAB // n8n WORKFLOWS */}
+        <AutomationLabSection />
 
       </div>
 
