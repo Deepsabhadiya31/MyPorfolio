@@ -86,6 +86,8 @@ export interface GroupedTechStack {
   auth?: string[];
   apiValidation?: string[];
   deployment?: string[];
+  pdfEngine?: string[];
+  persistence?: string[];
 }
 
 export interface ProjectItem {
@@ -93,7 +95,7 @@ export interface ProjectItem {
   number: string;
   name: string;
   tagline: string;
-  category: 'FEATURED MISSION' | 'AI / LLM EXPLORATION' | 'FULL-STACK PLATFORM' | 'SECURITY INTELLIGENCE';
+  category: 'FEATURED MISSION' | 'AI / LLM EXPLORATION' | 'FULL-STACK PLATFORM' | 'SECURITY INTELLIGENCE' | 'CIVIC TECH';
   isFeatured: boolean;
   shortDescription: string;
   problem: string;
@@ -102,12 +104,14 @@ export interface ProjectItem {
   features: string[];
   technologies: string[];
   individualContribution: string;
-  githubUrl: string;
+  githubUrl?: string;
   docsUrl?: string;
   demoUrl?: string;
   imageUrl?: string;
   hackathonContext?: HackathonMetadata;
   groupedTechStack?: GroupedTechStack;
+  userJourney?: string[];
+  limitations?: string[];
 }
 
 export interface OpenSourceProject {

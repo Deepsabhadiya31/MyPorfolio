@@ -252,4 +252,71 @@ export const projectsData: ProjectItem[] = [
     demoUrl: "https://keep-connect.replit.app/",
     docsUrl: "https://github.com/Deepsabhadiya31/KeepConnect/blob/main/replit.md",
   },
+  {
+    id: "shram-setu",
+    number: "006",
+    name: "Shram Setu",
+    tagline: "Citizen-Centric Unorganised & Migrant Worker Digital Facilitation Portal",
+    category: "CIVIC TECH",
+    isFeatured: true,
+    shortDescription:
+      "A citizen-focused civic tech prototype built for Build What Moves India 2026 that removes bureaucratic barriers for India's 400M+ unorganised workers through a 3-step jargon-free registration workflow, portable interstate benefit tracking, and instant client-side PDF e-card generation.",
+    problem:
+      "India's 400M+ unorganised, platform, and migrant workers face severe bureaucratic friction registering on national social security portals. Confusing National Classification of Occupations (NCO) trade codes, multi-step forms, and lack of plain-language guidance prevent vulnerable citizens from accessing formal welfare safety nets.",
+    solution:
+      "Engineered an accessible citizen-first civic portal that distills worker registration into 3 plain-language steps, eliminates NCO jargon by mapping colloquial job titles to formal trades, generates instant downloadable PDF e-cards, maps contextual welfare schemes, and assists migrant workers with interstate benefits portability.",
+    architecture:
+      "Client-side React 18 and Vite SPA deployed to Vercel Edge Network. Features client-side PDF vector generation for mock e-cards, reactive state machines for 3-step registration, instant format validators for Indian mobile and Aadhaar numbers without storing PII, and offline-resilient local persistence.",
+    userJourney: [
+      "1. Identity & Mobile: Worker or CSC facilitator inputs basic personal information with client-side format checks (featuring a 1-click 'Raju test user' simulation).",
+      "2. Plain-Language Occupation: Worker selects their everyday trade (e.g. delivery, carpentry, domestic work) which the system maps automatically to formal occupational classifications without NCO jargon.",
+      "3. Address & Interstate Portability: Worker selects home state/district and indicates current migration destination to configure portable social-security continuity.",
+      "4. Instant e-Card Generation: The application issues a mock e-Card with a unique Universal Account Number (UAN) and QR badge, instantly downloadable as a client-side PDF.",
+      "5. Grounded Scheme Explorer & CSC Locator: Workers explore contextual welfare schemes (accidental cover, pension, healthcare) and locate nearby Common Service Centres.",
+    ],
+    features: [
+      "3-step guided worker registration workflow removing bureaucratic complexity",
+      "Plain-language occupation mapping without confusing NCO trade codes",
+      "Instant client-side PDF e-Card generation with Universal Account Number (UAN) and QR code",
+      "State and district migration portability guidance for interstate migrant workers",
+      "Grounded welfare scheme discovery mapping worker profiles to eligible benefits",
+      "Mock Common Service Centre (CSC) directory across major Indian states",
+      "Bilingual UI foundation with English & Hindi field support",
+      "One-click 'Raju test user' simulation for instant evaluation",
+    ],
+    technologies: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Client-Side PDF Gen",
+      "Local Storage",
+      "Civic Tech",
+      "Vercel",
+    ],
+    groupedTechStack: {
+      frontend: ["React 18", "TypeScript", "Tailwind CSS", "Vite"],
+      uiState: ["Plain-Language Form Engine", "Stateful Wizard Hook"],
+      pdfEngine: ["Client-Side PDF Rendering", "QR Code Generator"],
+      persistence: ["Local Browser Storage", "Zero-PII Data Model"],
+      deployment: ["Vercel Edge Network"],
+    },
+    hackathonContext: {
+      eventName: "Build What Moves India 2026",
+      badgeLabel: "BUILD WHAT MOVES INDIA 2026",
+      collaboration: "Presented by Varun Mayya in partnership with OpenAI",
+      poweredBy: "OPENAI / CODEX POWERED",
+      description:
+        "Developed for the Build What Moves India 2026 hackathon presented by Varun Mayya in partnership with OpenAI, challenging builders to improve real Indian public-service experiences through functional, citizen-focused prototypes with meaningful AI assistance.",
+    },
+    limitations: [
+      "Demonstration & prototype build for hackathon evaluation only — not an official government website.",
+      "No official government endorsement or affiliation with the Ministry of Labour & Employment.",
+      "Uses mock OTP and client-side format validation; does not connect to UIDAI, bank APIs, or payment gateways.",
+      "Does not transmit or store real citizen Personally Identifiable Information (PII).",
+    ],
+    individualContribution:
+      "Designed and developed the accessible citizen-facing frontend architecture, the 3-step registration wizard with NCO jargon abstraction, client-side PDF e-card generation routines, welfare scheme explorer, and mock CSC directory.",
+    demoUrl: "https://shram-setu-main.vercel.app/",
+  },
 ];

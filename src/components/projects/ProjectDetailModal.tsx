@@ -12,7 +12,9 @@ import {
   Cpu, 
   Terminal,
   Sparkles,
-  BookOpen
+  BookOpen,
+  Route,
+  ShieldAlert
 } from 'lucide-react';
 import { GithubIcon } from '../ui/Icons';
 
@@ -186,6 +188,29 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               </div>
             </div>
 
+            {/* 3. MAIN CITIZEN / USER JOURNEY */}
+            {project.userJourney && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#F5F5F5] font-bold uppercase tracking-wider">
+                  <Route className="w-4 h-4 text-[#FF4655]" />
+                  <span>MAIN CITIZEN / USER JOURNEY</span>
+                </div>
+                <div className="space-y-2">
+                  {project.userJourney.map((step, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3 bg-[#1B1B22] border-l-2 border-l-[#FF4655] border-y border-r border-[#303038] clip-badge text-xs text-[#D4D4D8] font-light leading-relaxed flex items-start gap-2.5"
+                    >
+                      <span className="font-mono-tactical font-bold text-[#FF4655] shrink-0">
+                        0{idx + 1} //
+                      </span>
+                      <span>{step.replace(/^\d+\.\s*/, '')}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* 3. TECHNICAL ARCHITECTURE OVERVIEW */}
             {project.architecture && (
               <div className="p-5 bg-[#1B1B22] border-l-2 border-l-[#FF4655] border-y border-r border-[#303038] clip-badge space-y-2">
@@ -312,6 +337,36 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                       </div>
                     </div>
                   )}
+
+                  {project.groupedTechStack.pdfEngine && (
+                    <div className="p-3 bg-[#1B1B22] border border-[#303038] clip-badge space-y-1.5">
+                      <span className="text-[10px] font-mono-tactical text-[#FF4655] font-bold uppercase block">
+                        PDF & E-CARD ENGINE:
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {project.groupedTechStack.pdfEngine.map((t) => (
+                          <span key={t} className="px-2 py-0.5 bg-[#141419] border border-[#303038] text-[10px] font-mono-tactical text-[#F5F5F5] clip-badge">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.groupedTechStack.persistence && (
+                    <div className="p-3 bg-[#1B1B22] border border-[#303038] clip-badge space-y-1.5">
+                      <span className="text-[10px] font-mono-tactical text-[#10B981] font-bold uppercase block">
+                        PERSISTENCE & SECURITY:
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {project.groupedTechStack.persistence.map((t) => (
+                          <span key={t} className="px-2 py-0.5 bg-[#141419] border border-[#10B981]/50 text-[10px] font-mono-tactical text-[#10B981] clip-badge">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -366,6 +421,24 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               </p>
             </div>
 
+            {/* 7. PROTOTYPE TRANSPARENCY & LIMITATIONS (When present) */}
+            {project.limitations && (
+              <div className="p-5 bg-[#1B1B22] border border-[#F59E0B]/50 clip-badge space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#F59E0B] font-bold uppercase tracking-wider">
+                  <ShieldAlert className="w-4 h-4" />
+                  <span>PROTOTYPE TRANSPARENCY & SIMULATION LIMITATIONS</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-[#A1A1AA] font-light">
+                  {project.limitations.map((lim, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-[#F59E0B] font-bold mt-0.5">•</span>
+                      <span>{lim}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
           </div>
 
           {/* Modal Footer Actions */}
@@ -384,16 +457,18 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 </a>
               )}
 
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF4655] hover:bg-[#ff2b3d] text-white font-display font-bold text-xs tracking-widest uppercase clip-btn transition-all shadow-[0_0_15px_rgba(255,70,85,0.4)]"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>VIEW GITHUB REPOSITORY</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF4655] hover:bg-[#ff2b3d] text-white font-display font-bold text-xs tracking-widest uppercase clip-btn transition-all shadow-[0_0_15px_rgba(255,70,85,0.4)]"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>VIEW GITHUB REPOSITORY</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
 
               {project.docsUrl && (
                 <a

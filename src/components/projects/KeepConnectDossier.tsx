@@ -264,17 +264,19 @@ export const KeepConnectDossier: React.FC<KeepConnectDossierProps> = ({ project,
             </a>
           )}
 
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#1B1B22] hover:bg-[#22222A] text-[#F5F5F5] border border-[#303038] hover:border-[#FF4655] font-display font-bold text-xs tracking-wider uppercase clip-btn transition-all"
-          >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span>GITHUB REPOSITORY</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#1B1B22] hover:bg-[#22222A] text-[#F5F5F5] border border-[#303038] hover:border-[#FF4655] font-display font-bold text-xs tracking-wider uppercase clip-btn transition-all"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>GITHUB REPOSITORY</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </article>

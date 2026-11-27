@@ -91,17 +91,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
               </a>
             )}
 
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="p-2 bg-[#1B1B22] hover:bg-[#FF4655] text-[#A1A1AA] hover:text-white border border-[#303038] hover:border-[#FF4655] clip-badge transition-colors"
-              title="Open GitHub Repository"
-              aria-label={`Open GitHub repository for ${project.name}`}
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-2 bg-[#1B1B22] hover:bg-[#FF4655] text-[#A1A1AA] hover:text-white border border-[#303038] hover:border-[#FF4655] clip-badge transition-colors"
+                title="Open GitHub Repository"
+                aria-label={`Open GitHub repository for ${project.name}`}
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -3,18 +3,22 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { projectsData } from '../data/projects';
 import type { ProjectItem } from '../types/portfolio';
 import { KeepConnectDossier } from '../components/projects/KeepConnectDossier';
+import { ShramSetuDossier } from '../components/projects/ShramSetuDossier';
 import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
-import { Shield, Sparkles, Filter, FileText } from 'lucide-react';
+import { Shield, Sparkles, Filter, FileText, HeartHandshake } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [filter, setFilter] = useState<'all' | 'ai' | 'fullstack'>('all');
 
   const keepConnectProject = projectsData.find((p) => p.id === 'keepconnect');
+  const shramSetuProject = projectsData.find((p) => p.id === 'shram-setu');
   const depVaultProject = projectsData.find((p) => p.id === 'depvault');
-  const personalProjects = projectsData.filter((p) => p.id !== 'keepconnect' && p.id !== 'depvault');
+  const personalProjects = projectsData.filter(
+    (p) => p.id !== 'keepconnect' && p.id !== 'shram-setu' && p.id !== 'depvault'
+  );
 
   const filteredPersonalProjects = personalProjects.filter((p) => {
     if (filter === 'all') return true;
@@ -69,13 +73,33 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
 
-          {/* B. FEATURED SECURITY MISSION: DEPVault */}
+          {/* B. CIVIC TECH MISSION DOSSIER: SHRAM SETU */}
+          {shramSetuProject && (
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#303038]/60">
+                <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                  <HeartHandshake className="w-4 h-4 text-[#FF4655]" />
+                  <span>02 // CIVIC TECH MISSION DOSSIER</span>
+                </div>
+                <span className="text-[11px] font-mono-tactical text-[#A1A1AA] hidden sm:inline">
+                  BUILD WHAT MOVES INDIA 2026 · OPENAI PARTNERSHIP
+                </span>
+              </div>
+
+              <ShramSetuDossier
+                project={shramSetuProject}
+                onSelect={(proj) => setSelectedProject(proj)}
+              />
+            </div>
+          )}
+
+          {/* C. FEATURED SECURITY MISSION: DEPVault */}
           {depVaultProject && (
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#303038]/60">
                 <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
                   <Shield className="w-4 h-4 text-[#FF4655]" />
-                  <span>02 // FEATURED SECURITY MISSION</span>
+                  <span>03 // FEATURED SECURITY MISSION</span>
                 </div>
                 <span className="text-[11px] font-mono-tactical text-[#A1A1AA] hidden sm:inline">
                   HACKTOBERFEST 2026 TEAM INITIATIVE
@@ -96,7 +120,7 @@ export const ProjectsSection: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#303038]/60">
             <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
               <Sparkles className="w-4 h-4" />
-              <span>02 // PERSONAL MISSIONS & AI LABS</span>
+              <span>04 // PERSONAL MISSIONS & AI LABS</span>
             </div>
 
             {/* Filter Pills */}
