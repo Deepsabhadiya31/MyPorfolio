@@ -6,7 +6,6 @@ import { KeepConnectDossier } from '../components/projects/KeepConnectDossier';
 import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
-import { AutomationLabSection } from '../components/automation/AutomationLabSection';
 import { Shield, Sparkles, Filter, FileText } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
@@ -147,9 +146,6 @@ export const ProjectsSection: React.FC = () => {
             ))}
           </div>
         </div>
-
-        {/* 3. AUTOMATION LAB // n8n WORKFLOWS */}
-        <AutomationLabSection />
 
       </div>
 
