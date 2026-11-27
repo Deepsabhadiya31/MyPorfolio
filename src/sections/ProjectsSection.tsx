@@ -2,17 +2,19 @@ import React, { useState } from 'react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { projectsData } from '../data/projects';
 import type { ProjectItem } from '../types/portfolio';
+import { KeepConnectDossier } from '../components/projects/KeepConnectDossier';
 import { FeaturedMissionCard } from '../components/projects/FeaturedMissionCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { ProjectDetailModal } from '../components/projects/ProjectDetailModal';
-import { Shield, Sparkles, Filter } from 'lucide-react';
+import { Shield, Sparkles, Filter, FileText } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [filter, setFilter] = useState<'all' | 'ai' | 'fullstack'>('all');
 
-  const featuredProject = projectsData.find((p) => p.isFeatured) || projectsData[0];
-  const personalProjects = projectsData.filter((p) => !p.isFeatured);
+  const keepConnectProject = projectsData.find((p) => p.id === 'keepconnect');
+  const depVaultProject = projectsData.find((p) => p.id === 'depvault');
+  const personalProjects = projectsData.filter((p) => p.id !== 'keepconnect' && p.id !== 'depvault');
 
   const filteredPersonalProjects = personalProjects.filter((p) => {
     if (filter === 'all') return true;
@@ -30,7 +32,11 @@ export const ProjectsSection: React.FC = () => {
       {/* Background Decorative Ambience */}
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute top-1/3 -left-40 w-96 h-96 bg-[#FF4655]/5 rounded-full blur-[100px]"
+        className="pointer-events-none absolute top-1/4 -left-40 w-96 h-96 bg-[#FF4655]/5 rounded-full blur-[100px]"
+      />
+      <div 
+        aria-hidden="true" 
+        className="pointer-events-none absolute bottom-1/3 -right-40 w-96 h-96 bg-[#FF4655]/5 rounded-full blur-[100px]"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
@@ -40,17 +46,49 @@ export const ProjectsSection: React.FC = () => {
           subtitle="Tactical engineering deployments, interactive AI laboratories, and full-stack software systems."
         />
 
-        {/* 1. FEATURED MISSION CATEGORY */}
-        <div className="mb-14">
-          <div className="flex items-center gap-2 mb-4 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
-            <Shield className="w-4 h-4" />
-            <span>01 // FEATURED MISSION</span>
-          </div>
+        {/* 1. FEATURED MISSIONS AREA */}
+        <div className="mb-16 space-y-10">
+          
+          {/* A. STANDOUT DOSSIER: MISSION FILE // KEEP CONNECT */}
+          {keepConnectProject && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#303038]/60">
+                <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                  <FileText className="w-4 h-4 text-[#FF4655]" />
+                  <span>01 // FEATURED MISSION DOSSIER</span>
+                </div>
+                <span className="text-[11px] font-mono-tactical text-[#A1A1AA] hidden sm:inline">
+                  PRODUCT × AI HACKATHON BUILD
+                </span>
+              </div>
 
-          <FeaturedMissionCard
-            project={featuredProject}
-            onSelect={(proj) => setSelectedProject(proj)}
-          />
+              <KeepConnectDossier
+                project={keepConnectProject}
+                onSelect={(proj) => setSelectedProject(proj)}
+              />
+            </div>
+          )}
+
+          {/* B. FEATURED SECURITY MISSION: DEPVault */}
+          {depVaultProject && (
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#303038]/60">
+                <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                  <Shield className="w-4 h-4 text-[#FF4655]" />
+                  <span>02 // FEATURED SECURITY MISSION</span>
+                </div>
+                <span className="text-[11px] font-mono-tactical text-[#A1A1AA] hidden sm:inline">
+                  HACKTOBERFEST 2026 TEAM INITIATIVE
+                </span>
+              </div>
+
+              <FeaturedMissionCard
+                project={depVaultProject}
+                onSelect={(proj) => setSelectedProject(proj)}
+              />
+            </div>
+          )}
+
         </div>
 
         {/* 2. PERSONAL PROJECTS CATEGORY */}
@@ -58,7 +96,7 @@ export const ProjectsSection: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-[#303038]/60">
             <div className="flex items-center gap-2 text-xs font-mono-tactical text-[#FF4655] tracking-widest uppercase">
               <Sparkles className="w-4 h-4" />
-              <span>02 // PERSONAL MISSIONS & AI LABS</span>
+              <span>03 // PERSONAL MISSIONS & AI LABS</span>
             </div>
 
             {/* Filter Pills */}
@@ -66,7 +104,7 @@ export const ProjectsSection: React.FC = () => {
               <Filter className="w-3.5 h-3.5 text-[#71717A] hidden sm:block" />
               <button
                 onClick={() => setFilter('all')}
-                className={`px-3 py-1 clip-badge transition-colors ${
+                className={`px-3 py-1 clip-badge transition-colors cursor-pointer ${
                   filter === 'all'
                     ? 'bg-[#FF4655] text-white font-bold'
                     : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'
@@ -76,7 +114,7 @@ export const ProjectsSection: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('ai')}
-                className={`px-3 py-1 clip-badge transition-colors ${
+                className={`px-3 py-1 clip-badge transition-colors cursor-pointer ${
                   filter === 'ai'
                     ? 'bg-[#FF4655] text-white font-bold'
                     : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'
@@ -86,7 +124,7 @@ export const ProjectsSection: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('fullstack')}
-                className={`px-3 py-1 clip-badge transition-colors ${
+                className={`px-3 py-1 clip-badge transition-colors cursor-pointer ${
                   filter === 'fullstack'
                     ? 'bg-[#FF4655] text-white font-bold'
                     : 'bg-[#141419] border border-[#303038] text-[#A1A1AA] hover:text-[#F5F5F5]'

@@ -69,6 +69,24 @@ export interface SAIContribution {
   highlight?: boolean;
 }
 
+export interface HackathonMetadata {
+  eventName: string;
+  badgeLabel: string;
+  collaboration: string;
+  poweredBy?: string;
+  description: string;
+}
+
+export interface GroupedTechStack {
+  frontend?: string[];
+  uiState?: string[];
+  backend?: string[];
+  database?: string[];
+  auth?: string[];
+  apiValidation?: string[];
+  deployment?: string[];
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -86,6 +104,9 @@ export interface ProjectItem {
   githubUrl: string;
   docsUrl?: string;
   demoUrl?: string;
+  imageUrl?: string;
+  hackathonContext?: HackathonMetadata;
+  groupedTechStack?: GroupedTechStack;
 }
 
 export interface OpenSourceProject {
