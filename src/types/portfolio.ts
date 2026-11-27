@@ -15,7 +15,8 @@ export interface AboutDetails {
   degree: string;
   institution: string;
   academicYear: string;
-  graduationYear: string;
+  location: string;
+  graduationYear?: string;
   focusAreas: string[];
   careerObjectives: string;
   bioParagraph: string;
