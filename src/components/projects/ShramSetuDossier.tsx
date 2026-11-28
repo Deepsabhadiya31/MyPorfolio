@@ -9,7 +9,13 @@ import {
   Globe, 
   ShieldCheck, 
   FileText,
-  Building2
+  Building2,
+  QrCode,
+  User,
+  Briefcase,
+  Hash,
+  MapPin,
+  Check
 } from 'lucide-react';
 
 interface ShramSetuDossierProps {
@@ -156,94 +162,131 @@ export const ShramSetuDossier: React.FC<ShramSetuDossierProps> = ({ project, onS
 
         {/* Right Column: Tactical Civic e-Card Preview Frame */}
         <div className="lg:col-span-5 flex flex-col space-y-4">
-          <div className="relative p-4 bg-[#1B1B22] border border-[#303038] group-hover:border-[#FF4655]/70 clip-badge transition-colors shadow-lg overflow-hidden">
+          <div className="relative p-5 bg-[#1B1B22] border border-[#303038] group-hover:border-[#FF4655]/70 clip-badge transition-colors shadow-xl overflow-hidden">
             
             {/* Top HUD Preview Bar */}
-            <div className="flex items-center justify-between px-2 py-1 mb-3 border-b border-[#303038] text-[10px] font-mono-tactical text-[#71717A]">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#303038] text-[10px] font-mono-tactical">
               <span className="flex items-center gap-1.5 text-[#FF4655]">
-                <Globe className="w-3 h-3" />
-                <span>SYS.PORTAL // VERIFIED DEMO INSTANCE</span>
+                <Globe className="w-3.5 h-3.5" />
+                <span className="tracking-wider uppercase">SYS.PORTAL // VERIFIED DEMO INSTANCE</span>
               </span>
-              <span className="text-[#10B981]">ONLINE // VERCEL</span>
+              <span className="text-[#10B981] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-ping" />
+                ONLINE // VERCEL
+              </span>
             </div>
 
-            {/* Stylized Tactical Mock e-Card Representation */}
-            <div className="relative p-5 bg-[#0B0B0F] border border-[#FF4655]/40 clip-badge space-y-3 overflow-hidden shadow-inner">
-              {/* Civic tricolor decorative top bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF9933] via-[#FFFFFF] to-[#138808]" />
+            {/* Stylized Modern Civic e-Card Container */}
+            <div className="relative p-4 bg-[#0B0B0F] border border-[#303038] group-hover:border-[#FF4655]/50 transition-colors clip-badge overflow-hidden shadow-2xl">
+              
+              {/* Civic Tricolor Accent Bar */}
+              <div 
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" 
+              />
 
-              <div className="flex items-center justify-between pt-1">
-                <div>
-                  <span className="text-[9px] font-mono-tactical text-[#A1A1AA] tracking-widest uppercase block">
-                    DEMO SHRAMSETU CARD
+              {/* Card Header */}
+              <div className="flex items-start justify-between pt-2 pb-3 border-b border-[#303038]/70">
+                <div className="space-y-0.5">
+                  <span className="text-[9px] font-mono-tactical text-[#71717A] tracking-widest uppercase block">
+                    DEMO E-SHRAM DIGITIZED PASS
                   </span>
-                  <span className="font-display font-bold text-base text-[#F5F5F5] uppercase tracking-wide">
-                    NATIONAL WORKER REGISTRY
-                  </span>
+                  <h4 className="font-display font-black text-lg text-[#F5F5F5] uppercase tracking-wide leading-tight">
+                    National Worker Registry
+                  </h4>
                 </div>
-                <div className="px-2 py-1 bg-[#141419] border border-[#303038] text-[10px] font-mono-tactical text-[#10B981] clip-badge">
-                  UAN // VERIFIED
+                <div className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#10B981]/10 border border-[#10B981]/30 text-[10px] font-mono-tactical text-[#10B981] clip-badge font-bold shrink-0">
+                  <Check className="w-3 h-3 text-[#10B981]" />
+                  <span>UAN VERIFIED</span>
                 </div>
               </div>
 
-              {/* Card Details Readout */}
-              <div className="space-y-1.5 pt-1 text-xs font-mono-tactical">
-                <div className="flex items-center justify-between text-[#A1A1AA]">
-                  <span>NAME:</span>
-                  <span className="text-[#F5F5F5] font-bold">Raju Kumar (राजू कुमार)</span>
+              {/* Card Body: Details & QR Grid */}
+              <div className="py-3 flex items-center justify-between gap-3 text-xs font-mono-tactical">
+                
+                {/* Left: Credential Fields */}
+                <div className="space-y-2 flex-grow">
+                  <div className="flex items-center gap-2">
+                    <User className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+                    <div>
+                      <span className="text-[9px] text-[#71717A] block uppercase">Worker Name</span>
+                      <span className="text-[#F5F5F5] font-bold text-xs sm:text-sm">Raju Kumar (राजू कुमार)</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Briefcase className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+                    <div>
+                      <span className="text-[9px] text-[#71717A] block uppercase">Trade / Occupation</span>
+                      <span className="text-[#FF4655] font-semibold text-xs">Delivery & Gig Worker</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Hash className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+                    <div>
+                      <span className="text-[9px] text-[#71717A] block uppercase">Universal Account No (UAN)</span>
+                      <span className="text-[#E4E4E7] tracking-wider text-xs">9182 •••• •••• 1029</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+                    <div>
+                      <span className="text-[9px] text-[#71717A] block uppercase">Portability Coverage</span>
+                      <span className="text-[#10B981] font-bold text-xs">INTERSTATE ACTIVE · ALL-INDIA</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between text-[#A1A1AA]">
-                  <span>TRADE:</span>
-                  <span className="text-[#FF4655] font-semibold">Delivery & Gig Worker</span>
+
+                {/* Right: Modern QR Code Token Box */}
+                <div className="flex flex-col items-center justify-center p-2.5 bg-[#141419] border border-[#303038] clip-badge shrink-0 text-center">
+                  <QrCode className="w-12 h-12 text-[#F5F5F5] mb-1" />
+                  <span className="text-[9px] font-mono-tactical text-[#10B981] font-bold">QR SIGNED</span>
+                  <span className="text-[8px] font-mono-tactical text-[#71717A]">SHA-256</span>
                 </div>
-                <div className="flex items-center justify-between text-[#A1A1AA]">
-                  <span>UAN:</span>
-                  <span className="text-[#F5F5F5]">9182 •••• •••• 1029</span>
-                </div>
-                <div className="flex items-center justify-between text-[#A1A1AA]">
-                  <span>PORTABILITY:</span>
-                  <span className="text-[#10B981]">INTERSTATE ACTIVE</span>
-                </div>
+
               </div>
 
-              {/* Client-side PDF badge */}
-              <div className="pt-2 border-t border-[#303038] flex items-center justify-between text-[10px] font-mono-tactical text-[#71717A]">
-                <span className="flex items-center gap-1 text-[#F5F5F5]">
+              {/* Card Footer Bar */}
+              <div className="pt-2.5 border-t border-[#303038]/70 flex items-center justify-between text-[10px] font-mono-tactical text-[#A1A1AA]">
+                <div className="flex items-center gap-1.5 text-[#F5F5F5]">
                   <FileText className="w-3 h-3 text-[#FF4655]" />
-                  <span>CLIENT-SIDE PDF READY</span>
-                </span>
-                <span>QR: [ENCODED]</span>
+                  <span>INSTANT CLIENT-SIDE PDF PASS</span>
+                </div>
+                <span className="text-[#10B981] font-bold">ZERO-PII CERTIFIED</span>
               </div>
+
             </div>
 
-            {/* Quick Specs Readout */}
-            <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#303038] text-[10px] font-mono-tactical text-[#A1A1AA]">
-              <div>
-                <span className="text-[#71717A] block">REGISTRATION:</span>
-                <span className="text-[#F5F5F5] font-semibold">3-STEP JARGON-FREE</span>
+            {/* Quick Specs Readout Tiles */}
+            <div className="grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-[#303038] text-[10px] font-mono-tactical">
+              <div className="p-2 bg-[#141419] border border-[#303038] clip-badge">
+                <span className="text-[#71717A] block uppercase text-[9px]">Registration Flow</span>
+                <span className="text-[#F5F5F5] font-bold">3-Step Jargon-Free</span>
               </div>
-              <div>
-                <span className="text-[#71717A] block">AWARENESS:</span>
-                <span className="text-[#F5F5F5] font-semibold">SCHEME DISCOVERY</span>
+              <div className="p-2 bg-[#141419] border border-[#303038] clip-badge">
+                <span className="text-[#71717A] block uppercase text-[9px]">Welfare Engine</span>
+                <span className="text-[#F5F5F5] font-bold">Scheme Discovery</span>
               </div>
-              <div>
-                <span className="text-[#71717A] block">PII RETENTION:</span>
-                <span className="text-[#10B981] font-semibold">ZERO · LOCAL ONLY</span>
+              <div className="p-2 bg-[#141419] border border-[#303038] clip-badge">
+                <span className="text-[#71717A] block uppercase text-[9px]">PII Retention</span>
+                <span className="text-[#10B981] font-bold">Zero · Local Only</span>
               </div>
-              <div>
-                <span className="text-[#71717A] block">INFRASTRUCTURE:</span>
-                <span className="text-[#10B981] font-semibold">VERCEL EDGE</span>
+              <div className="p-2 bg-[#141419] border border-[#303038] clip-badge">
+                <span className="text-[#71717A] block uppercase text-[9px]">Edge Infrastructure</span>
+                <span className="text-[#10B981] font-bold">Vercel Edge Network</span>
               </div>
             </div>
           </div>
 
           {/* Transparency Disclaimer Banner */}
-          <div className="p-3 bg-[#1B1B22]/70 border border-[#303038] clip-badge flex items-center justify-between text-xs font-mono-tactical">
-            <span className="text-[#A1A1AA] flex items-center gap-1.5">
+          <div className="p-3 bg-[#1B1B22]/80 border border-[#303038] clip-badge flex items-center justify-between text-xs font-mono-tactical">
+            <span className="text-[#A1A1AA] flex items-center gap-1.5 text-[11px]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-              <span>CIVIC PROTOTYPE · ZERO PII TRANSMISSION</span>
+              <span>CIVIC PROTOTYPE · ZERO REAL PII TRANSMISSION</span>
             </span>
-            <span className="text-[#FF4655] font-bold">100% OPERATIONAL</span>
+            <span className="text-[#FF4655] font-bold text-[11px]">DEMO READY</span>
           </div>
         </div>
 
