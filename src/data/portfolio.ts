@@ -5,7 +5,7 @@ export const portfolioData: PortfolioProfile = {
   callsign: "AGENT // DS-01",
   role: "Full Stack Developer & Open Source Contributor",
   headline: "BUILDING DIGITAL EXPERIENCES THAT MATTER.",
-  bio: "I am a 3rd-year undergraduate student pursuing a Bachelor of Technology in Computer Science and Engineering. My work focuses on full-stack web development, deterministic algorithm engineering, and mutation-resistant regression testing.",
+  bio: "I am a first-year undergraduate student at Newton School of Technology, Pune, pursuing a Bachelor of Technology in Artificial Intelligence and Machine Learning. I build practical web, AI, and automation projects with an emphasis on strong computer science foundations and open-source contributions.",
   avatarUrl: "/images/profile.webp",
   location: "Surat, Gujarat, India",
   coordinates: "21.1702° N, 72.8311° E",
@@ -24,6 +24,7 @@ export const portfolioData: PortfolioProfile = {
     degree: "B.Tech in Artificial Intelligence & Machine Learning",
     institution: "Newton School of Technology",
     academicYear: "1st Year Undergraduate",
+    graduationYear: "2030",
     location: "Pune, Maharashtra, India",
     focusAreas: [
       "Artificial Intelligence & Machine Learning",

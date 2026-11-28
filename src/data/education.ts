@@ -1,15 +1,15 @@
 import type { EducationItem, AchievementItem } from '../types/portfolio';
 
 export const educationData: EducationItem = {
-  degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
-  institution: "Faculty of Engineering & Technology, Gujarat",
-  period: "2023 — 2027",
-  expectedGraduation: "June 2027",
-  location: "Surat, Gujarat, India",
+  degree: "Bachelor of Technology (B.Tech) in Artificial Intelligence & Machine Learning",
+  institution: "Newton School of Technology",
+  period: "2026 — 2030",
+  expectedGraduation: "2030",
+  location: "Pune, Maharashtra, India",
   highlights: [
-    "Core Coursework: Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Computer Networks, Operating Systems, Web Technologies.",
-    "Specialized Focus: Algorithmic Complexity, Automated Software Testing, Defensive Web Security, and Modern Frontend Engineering.",
-    "Consistent Academic Standing & Active Open-Source Engineering Contributor.",
+    "Core Foundations: Programming Fundamentals, Mathematics for AI/ML, Data Structures & Algorithms, Computer Science Foundations.",
+    "Practical Application: Hands-on project development, Web Technologies, Workflow Automation, and Generative AI exploration.",
+    "Active Engineering Focus: Continuous practical skill development, hackathon collaboration, and open-source contributions.",
   ],
 };
 
