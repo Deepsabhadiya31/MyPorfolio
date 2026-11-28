@@ -56,14 +56,6 @@ export const HeroSection: React.FC = () => {
         className="pointer-events-none absolute top-1/2 -right-40 w-[30rem] h-[30rem] bg-[#FF4655]/5 rounded-full blur-[100px]"
       />
 
-      {/* Background Decorative Large Typography Watermark */}
-      <div 
-        aria-hidden="true"
-        className="pointer-events-none absolute select-none right-4 top-1/4 opacity-[0.03] font-display font-black text-8xl md:text-9xl text-white tracking-widest uppercase overflow-hidden"
-      >
-        TACTICAL
-      </div>
-
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         
         {/* Top HUD Breadcrumb / Metadata Bar */}
