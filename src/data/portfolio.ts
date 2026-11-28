@@ -14,7 +14,7 @@ export const portfolioData: PortfolioProfile = {
     label: "AVAILABLE FOR SOFTWARE INTERNSHIPS",
   },
   socials: {
-    email: "deepsabhadiya@gmail.com",
+    email: "deepsabhadiya01@gmail.com",
     github: "https://github.com/Deepsabhadiya31",
     githubHandle: "Deepsabhadiya31",
     linkedin: "https://linkedin.com/in/deepsabhadiya",
