@@ -97,7 +97,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           <div className="mt-6 pt-4 border-t border-[#303038]/50 flex items-center justify-between text-[11px] font-mono-tactical text-[#71717A]">
-            <span>LOCATION: {portfolioData.location}</span>
+            <span>STATUS: READY FOR INQUIRIES</span>
             <span className="text-[#10B981]">COMMS ENCRYPTION: ACTIVE</span>
           </div>
 

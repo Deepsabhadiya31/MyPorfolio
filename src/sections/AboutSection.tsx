@@ -11,7 +11,7 @@ import {
   BookOpen,
   UserCheck,
   Building2,
-  MapPin,
+  Calendar,
 } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
@@ -37,9 +37,9 @@ export const AboutSection: React.FC = () => {
       valueClass: 'text-[#F5F5F5]',
     },
     {
-      label: 'Location',
-      value: aboutDetails.location,
-      icon: MapPin,
+      label: 'Target Graduation',
+      value: aboutDetails.graduationYear || '2030',
+      icon: Calendar,
       valueClass: 'text-[#10B981]',
     },
   ];
@@ -113,7 +113,7 @@ export const AboutSection: React.FC = () => {
               My Academic Journey
             </h4>
             <p className="text-sm text-[#A1A1AA] leading-relaxed">
-              Currently pursuing B.Tech in Artificial Intelligence and Machine Learning at Newton School of Technology, Pune. Building strong foundations in programming, mathematics, computer science, and AI through practical learning.
+              Currently pursuing B.Tech in Artificial Intelligence and Machine Learning at Newton School of Technology. Building strong foundations in programming, mathematics, computer science, and AI through practical learning.
             </p>
           </motion.div>
 

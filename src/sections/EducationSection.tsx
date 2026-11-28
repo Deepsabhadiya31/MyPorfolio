@@ -43,9 +43,6 @@ export const EducationSection: React.FC = () => {
                 <p className="text-base text-[#E4E4E7] font-semibold">
                   {educationData.institution}
                 </p>
-                <span className="text-xs font-mono-tactical text-[#A1A1AA]">
-                  {educationData.location}
-                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#303038]/80 text-xs font-mono-tactical">
