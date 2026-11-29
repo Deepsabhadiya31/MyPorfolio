@@ -18,7 +18,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: "exp-02",
-    role: "Full-Stack Security & Web Developer",
+    role: "Open-Source Security & Web Developer",
     organization: "DepVault & Collaborative Open-Source",
     period: "2025 — PRESENT",
     description: "Designed security middleware, defensive web protocols, and accessible frontend interfaces across open-source web repositories.",

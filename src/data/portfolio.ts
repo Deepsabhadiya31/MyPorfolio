@@ -3,7 +3,7 @@ import type { PortfolioProfile } from '../types/portfolio';
 export const portfolioData: PortfolioProfile = {
   name: "Deep Sabhadiya",
   callsign: "AGENT // DS-01",
-  role: "Full Stack Developer & Open Source Contributor",
+  role: "AI & Software Engineer · Open Source Contributor",
   headline: "BUILDING DIGITAL EXPERIENCES THAT MATTER.",
   bio: "I am a first-year undergraduate student at Newton School of Technology, pursuing a Bachelor of Technology in Artificial Intelligence and Machine Learning. I build practical web, AI, and automation projects with an emphasis on strong computer science foundations and open-source contributions.",
   avatarUrl: "/images/profile.webp",
@@ -17,7 +17,7 @@ export const portfolioData: PortfolioProfile = {
     email: "deepsabhadiya01@gmail.com",
     github: "https://github.com/Deepsabhadiya31",
     githubHandle: "Deepsabhadiya31",
-    linkedin: "https://linkedin.com/in/deepsabhadiya",
+    linkedin: "https://www.linkedin.com/in/deep-sabhadiya-540988419/",
     resumeUrl: "/resume.pdf",
   },
   aboutDetails: {

@@ -87,7 +87,7 @@ export const ContactSection: React.FC = () => {
                     PROFESSIONAL NETWORK
                   </span>
                   <span className="font-display font-bold text-base text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors">
-                    linkedin.com/in/deepsabhadiya
+                    linkedin.com/in/deep-sabhadiya-540988419
                   </span>
                 </div>
               </div>

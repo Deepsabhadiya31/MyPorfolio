@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
       icon: Cpu,
       label: 'Specialized Focus',
       value: 'AI & Workflow Automation',
-      detail: 'n8n · Python · Full-Stack',
+      detail: 'n8n · Python · Web',
     },
   ];
 
